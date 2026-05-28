@@ -1,0 +1,6 @@
+{
+  "name": "Unocoffee Express POS",
+  "description": "Sistem POS Kasir & Owner untuk Unocoffee Express dengan manajemen menu, stok cup dinamis, dan laporan laba bersih.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

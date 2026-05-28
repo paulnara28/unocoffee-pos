@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    opacity: 1;
+    background-color: rgba(239, 68, 68, 0.2);
+  }
+  50% {
+    opacity: 0.5;
+    background-color: rgba(239, 68, 68, 0.4);
+  }
+}
+
+.animate-pulse-red {
+  animation: pulse-red 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media print {
+  @page {
+    size: 58mm auto;
+    margin: 0mm;
+  }
+  
+  /* Reset document for clean high-contrast black and white thermal print */
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 11px !important;
+    width: 58mm !important;
+    margin: 0 !important;
+    padding: 2mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Completely hide all elements of the screen dashboard */
+  #root > :not(#thermal-print-area-wrapper),
+  header,
+  footer,
+  main,
+  button,
+  form,
+  input,
+  .fixed:not(#thermal-print-area-wrapper),
+  .backdrop-blur-sm,
+  .bg-slate-900\/60 {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Ensure our dedicated container takes over the entire printable space */
+  #thermal-print-area-wrapper {
+    display: block !important;
+    visibility: visible !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 58mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #thermal-print-area-wrapper * {
+    visibility: visible !important;
+  }
+}
+
